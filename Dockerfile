@@ -18,7 +18,7 @@ COPY . .
 RUN npm run build
 
 # Use a separate runtime image for the final build
-FROM node:16-alpine AS runner
+FROM node:22-alpine AS runner
 
 # Set the working directory in the container
 WORKDIR /app
