@@ -43,14 +43,21 @@ const server = new FastMCP({
 async function main() {
   try {
     await registerTools(server);
+    const port = Number(process.env.PORT) || 3000;
     await server.start({
-      transportType: "stdio",
+      transportType: "httpStream",
+      httpStream: {
+        port,
+        host: "0.0.0.0",
+        endpoint: "/mcp",
+      },
     });
   } catch (error) {
     console.error("Failed to start server:", error);
     process.exit(1);
   }
 }
+
 
 main().catch((error) => {
   console.error("Fatal error in main():", error);
